@@ -35,8 +35,8 @@
 - status: practicing
 - depends-on: standard-library, terminal-commands
 - introduced: 2026-10-26
-- last-reviewed: 2026-10-28
-- evidence: decision 2. Thought logic carries the load; corrected — choosing lspci shifts work to parsing text. Lesson 3.1 (2026-10-27/28): wrote `import subprocess` and `subprocess.run([...], capture_output=True, text=True)` + `print(.stdout)` themselves; first put a shell pipe in the list (`"lspci","|","grep",...`) → empty stdout. Printed `.stderr` when asked and saw lspci's usage text; told the pipe is a shell feature. Fixed to `["lspci"]`, predicted correctly it prints the lspci output. Forward check (remove capture_output): said "same output as before" — half right (screen shows the list, but missed that `.stdout` becomes None).
+- last-reviewed: 2026-11-24
+- evidence: 2026-11-24 (lesson 6.3): review question (list for `lspci -vv -s 02:00.0`) went unanswered twice, told the refresher. In `check_link` first put `"|","grep"` in the list again (silent Pass for everything); on "something wrong with this code" they found the fix themselves: one command string with `shell=True` and the pipe inside it. Tutor explained that a pipe is a shell feature. Decision 2. Thought logic carries the load; corrected — choosing lspci shifts work to parsing text. Lesson 3.1 (2026-10-27/28): wrote `import subprocess` and `subprocess.run([...], capture_output=True, text=True)` + `print(.stdout)` themselves; first put a shell pipe in the list (`"lspci","|","grep",...`) → empty stdout. Printed `.stderr` when asked and saw lspci's usage text; told the pipe is a shell feature. Fixed to `["lspci"]`, predicted correctly it prints the lspci output. Forward check (remove capture_output): said "same output as before" — half right (screen shows the list, but missed that `.stdout` becomes None).
 
 ## argparse
 - status: practicing
@@ -154,8 +154,8 @@
 - status: understood
 - depends-on: variables
 - introduced: 2026-10-26
-- last-reviewed: 2026-10-26
-- evidence: self-reported prior knowledge. Drill: joined strings with `+`, first wrote `:` where `.` was needed, spotted and fixed it; predicted `len()` = 7 correctly. Predicted `Checking: nvme` correctly before running pcie_check.py.
+- last-reviewed: 2026-11-03
+- evidence: 2026-11-03 review (`print(bus + verdict)` with "02:00.0" and "PASS"): answered `02:00.0PASS`, no space — correct. Self-reported prior knowledge. Drill: joined strings with `+`, first wrote `:` where `.` was needed, spotted and fixed it; predicted `len()` = 7 correctly. Predicted `Checking: nvme` correctly before running pcie_check.py.
 
 ## keyboard-input
 - status: practicing
@@ -204,7 +204,7 @@
 - depends-on: lists
 - introduced: 2026-10-29
 - last-reviewed: 2026-10-29
-- evidence: self-reported prior knowledge ("also not new on a for loop"). Drill (scratch/for-loops.py): looped over 3 temperature readings, printed one line each; predicted "one element per line" correctly. Lesson 3.3: replaced the TODO with `for c in devices:` + `if` + indented `print(c)` themselves. Forward check: said correctly that an empty list makes the loop print nothing.
+- evidence: self-reported prior knowledge ("also not new on a for loop"). Drill (scratch/for-loops.py): looped over 3 temperature readings, printed one line each; predicted "one element per line" correctly. Lesson 3.3: replaced the TODO with `for c in devices:` + `if` + indented `print(c)` themselves. Forward check: said correctly that an empty list makes the loop print nothing. 2026-11-23 (lesson 6.2): said a loop over a string gives each word; shown it gives one character per pass (words need `.split()` first).
 
 ## case-insensitive-matching
 - status: practicing
@@ -228,11 +228,11 @@
 - evidence: self-reported prior knowledge ("I knew them before"). Drill (scratch/building-lists.py): empty list + `.append()` in a loop over 3 fan names, first used `.title()` and left out the count; fixed both to `.upper()` + `len()`, predicted "all in capitals and 3" correctly. Lesson 4.2: wrote `bus_ID=[]` above the loop, `bus_ID.append(split_device[0])` inside the `if`, and both prints after the loop themselves; predicted correctly that `bridge` gives a list of 5 IDs and `5`. Forward check (empty list moved inside the loop): said it resets every pass so the list ends empty. Right mechanism, but missed that the last pass can leave one item.
 
 ## return-values
-- status: understood
+- status: practicing
 - depends-on: functions
 - introduced: 2026-10-29
-- last-reviewed: 2026-10-29
-- evidence: self-reported prior knowledge ("I used the return in a function before"). Asked for a clearer drill spec. Drill (scratch/return-values.py): `link_width(current, max)` returns the percentage, caller stores and prints it; predicted `50.0 %` exactly. Lesson 4.3: wrote the body of `find_bus_ids(component, lines)` (moved the loop, switched to `lines`, `return bus_ID`) and the call `bus_ID = find_bus_ids(args.component.lower(), devices)` themselves; typed under the second TODO marker and deleted the two prints, fixed both when pointed out. Predicted the unchanged `bridge` output (5 IDs, 5) correctly. Forward check (delete `return`): said everything shows None. Half right: `bus_ID` is None and prints None, but `len(None)` crashes with TypeError (shown). Note: the function only lowercases the line side; it relies on the caller lowercasing `component`.
+- last-reviewed: 2026-11-23
+- evidence: 2026-11-23 (lesson 6.2): downgraded from understood. Twice expected a function that ends without `return` to give `True` (predicted the if-only `link_is_ok` returns True for a healthy line; later said deleting `return True` changes nothing). Both times shown it returns `None`. Earlier: self-reported prior knowledge ("I used the return in a function before"). Asked for a clearer drill spec. Drill (scratch/return-values.py): `link_width(current, max)` returns the percentage, caller stores and prints it; predicted `50.0 %` exactly. Lesson 4.3: wrote the body of `find_bus_ids(component, lines)` (moved the loop, switched to `lines`, `return bus_ID`) and the call `bus_ID = find_bus_ids(args.component.lower(), devices)` themselves; typed under the second TODO marker and deleted the two prints, fixed both when pointed out. Predicted the unchanged `bridge` output (5 IDs, 5) correctly. Forward check (delete `return`): said everything shows None. Half right: `bus_ID` is None and prints None, but `len(None)` crashes with TypeError (shown). Note: the function only lowercases the line side; it relies on the caller lowercasing `component`.
 
 ## virtual-environment
 - status: practicing
@@ -260,7 +260,7 @@
 - depends-on: pytest
 - introduced: 2026-10-30
 - last-reviewed: 2026-10-30
-- evidence: lesson 5.4: said it was new. Drill 1 (scratch/test-files.py): wrote `component_value()` returning 4000 + `test_fan_rpm` with `assert ... == 4000` themselves; ran pytest before predicting, 1 passed. Drill 2: wrote `fan_speed_list(fan_list)` (counts speeds < 3000) + `test_fan_num` with a made-up list, asserting 2; skipped the prediction; 2 passed. Project (test_pcie_check.py): first asserted only `len(find_bus_ids("bridge", devices)) == 5`; said correctly that it would not catch a `line[1]` bug. Then built the expected list by re-running the same loop as `find_bus_ids`; when asked what that means, answered off the point ("I can design what the output looks like"); tutor explained that the expected answer must come from outside the code. Then typed the five bridge IDs by hand from the sample; `pytest test_pcie_check.py` → 1 passed. Typed under the TODO marker again. Reads the sample at module level, outside the test function.
+- evidence: lesson 5.4: said it was new. Drill 1 (scratch/test-files.py): wrote `component_value()` returning 4000 + `test_fan_rpm` with `assert ... == 4000` themselves; ran pytest before predicting, 1 passed. Drill 2: wrote `fan_speed_list(fan_list)` (counts speeds < 3000) + `test_fan_num` with a made-up list, asserting 2; skipped the prediction; 2 passed. Project (test_pcie_check.py): first asserted only `len(find_bus_ids("bridge", devices)) == 5`; said correctly that it would not catch a `line[1]` bug. Then built the expected list by re-running the same loop as `find_bus_ids`; when asked what that means, answered off the point ("I can design what the output looks like"); tutor explained that the expected answer must come from outside the code. Then typed the five bridge IDs by hand from the sample; `pytest test_pcie_check.py` → 1 passed. Typed under the TODO marker again. Reads the sample at module level, outside the test function. 2026-11-23 (lesson 6.2): asked how a test function is built; first wrote an assert under the comment with no `def`, then `def test_link():` with `link_is_ok(devices)` (the whole laptop list instead of one LnkSta line); asserts then given as a rung-3 answer.
 
 ## reading-files
 - status: practicing
@@ -280,22 +280,22 @@
 - status: practicing
 - depends-on: strings
 - introduced: 2026-10-29
-- last-reviewed: 2026-10-29
-- evidence: lesson 3.3: tutor dictated `if ... in line:`; learner wrote `==` instead. Predicted the bridge lines would print (wrong — nothing printed); when asked why, gave an unclear answer. Tutor explained `==` = whole line equals vs `in` = appears inside; learner switched to `in` and saw the 5 bridge lines. Lesson 3.4: predicted `nvme` prints no device line (right, but thought the laptop had no NVMe drive). Shown the `Non-Volatile memory controller` line, explained in own words: the script only prints lines containing the text `nvme`, and this line doesn't contain it. Full teaching in section 6.
+- last-reviewed: 2026-11-24
+- evidence: 2026-11-24 (lesson 6.3): first wrote `"downgrade" in command.stdout.splitlines()` (`in` on a list: true only for an item exactly equal to the text; shown); fixed to `"(downgraded)" in command_lspci.stdout`, then added `elif "LnkSta" not in lnksta_line: return False` to `link_is_ok` themselves. Said an empty result should fail. 2026-11-23 (lesson 6.2): wrote `"downgraded" in lnksta_line` themselves, unprompted, as the downgrade test in `link_is_ok`. Lesson 3.3: tutor dictated `if ... in line:`; learner wrote `==` instead. Predicted the bridge lines would print (wrong — nothing printed); when asked why, gave an unclear answer. Tutor explained `==` = whole line equals vs `in` = appears inside; learner switched to `in` and saw the 5 bridge lines. Lesson 3.4: predicted `nvme` prints no device line (right, but thought the laptop had no NVMe drive). Shown the `Non-Volatile memory controller` line, explained in own words: the script only prints lines containing the text `nvme`, and this line doesn't contain it. Full teaching in section 6.
 
 ## if-else
-- status: introduced
+- status: understood
 - depends-on: booleans
 - introduced: 2026-10-29
-- last-reviewed: 2026-10-29
-- evidence: lesson 3.3: tutor dictated a one-line `if` (glossed: runs the indented lines only when true); learner indented the `print` under it correctly. Not taught yet; section 6.
+- last-reviewed: 2026-11-24
+- evidence: 2026-11-24 (lesson 6.3): self-reported prior knowledge ("used before"). Drill (scratch/if-else.py): looped over [45, 82, 60], if `< 70` print Ok else Hot; predicted Ok/Hot/Ok correctly; added the number to each line (double space from `print(i, " Ok")`). Project: wrote the if/else in `check_link` themselves, then moved the decision to `if not link_is_ok(...)` with Fail first. Earlier lesson 3.3: tutor dictated a one-line `if` (glossed: runs the indented lines only when true); learner indented the `print` under it correctly. Not taught yet; section 6.
 
 ## booleans
-- status: introduced
+- status: practicing
 - depends-on: variables
 - introduced: 2026-11-02
-- last-reviewed: 2026-11-02
-- evidence: lesson 6.2 (in progress): said it was new. Drill 1 (scratch/booleans.py): wrote `link_speed_check(lspeed)` with if/else; predicted "8 fail, 16 pass" (held). First used `== 16`; asked about 32, said on their own that it fails every case except exactly 16, and fixed it to `>=`. Ran before predicting the 32 call. Rewrote it as `return lspeed >= 16` after being shown the shortcut. Drill 2 (unfinished): `link_width_check(cap, sta)` should return True when the LnkSta width is narrower than the LnkCap width. Kept comparing each input to fixed numbers (`>= 16 and >= 4`, then `<= 16 and <= 4`, then 16/4 stored in variables). Explained `and` correctly in own words. Read `True` as "pass" rather than "yes to the function's question" (here, "narrower?"). Said they had been picturing a check against a fixed spec; then asked on their own whether the right check is current width vs LnkCap — yes. Shown a firmware example comparing two parameters. Paused mid-drill 2 to move to the home PC.
+- last-reviewed: 2026-11-23
+- evidence: 2026-11-23 (lesson 6.2 finished): drill 2 redone with two inputs and no fixed widths; first wrote `return lnkcap == lnksta` and ran before predicting (results inverted: it answered "full width?" instead of "narrower?"); fixed it to `lnkcap > lnksta` themselves, all three pairs right. Project: wrote the `if "downgraded" in lnksta_line: return False` part of `link_is_ok` themselves, but no `return True`; predicted the healthy line gives True (wrong, `None`). After a rung-1 hint, rewrote it as a loop over the string running `sudo lspci` per item (predicted the loop gives words; it gives characters, shown). Went back to the if version and added `return True` themselves; healthy → True, downgraded → False. Test `test_link` asserts came from a rung-3 reveal (asked for the answer). Forward check (delete `return True`): said no effect because Python "understands" it returns True (wrong; shown `None`, so the healthy assert fails). `pytest` → 2 passed. Earlier, lesson 6.2 (2026-11-02): said it was new. Drill 1 (scratch/booleans.py): wrote `link_speed_check(lspeed)` with if/else; predicted "8 fail, 16 pass" (held). First used `== 16`; asked about 32, said on their own that it fails every case except exactly 16, and fixed it to `>=`. Ran before predicting the 32 call. Rewrote it as `return lspeed >= 16` after being shown the shortcut. Drill 2 (unfinished): `link_width_check(cap, sta)` should return True when the LnkSta width is narrower than the LnkCap width. Kept comparing each input to fixed numbers (`>= 16 and >= 4`, then `<= 16 and <= 4`, then 16/4 stored in variables). Explained `and` correctly in own words. Read `True` as "pass" rather than "yes to the function's question" (here, "narrower?"). Said they had been picturing a check against a fixed spec; then asked on their own whether the right check is current width vs LnkCap — yes. Shown a firmware example comparing two parameters. Paused mid-drill 2 to move to the home PC.
 
 ## f-strings
 - status: practicing

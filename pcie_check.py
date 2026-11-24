@@ -7,9 +7,37 @@ def find_bus_ids(component, lines):
             if  component in c.lower():
     
                 line= c.split()
-                
                 bus_ID.append(line[0])
     return bus_ID
+
+def link_is_ok(lnksta_line):
+    
+    #for i in lnksta_line:
+        # cmd=  f"sudo lspci -s {i} -vv | grep -i lnksta"
+        
+        # command = subprocess.run(cmd, capture_output=True, text=True, shell=True)
+        #result += command.stdout
+    
+    if "downgraded" in lnksta_line:
+        return False
+    elif "LnkSta" not in lnksta_line:
+        return False
+    else:
+        return True
+
+def check_link(bus_id):
+    """Run lspci -vv for this one bus ID, find its LnkSta line, and print
+    the bus ID followed by PASS or FAIL (use link_is_ok to decide)."""
+    
+    
+    cmd=  f"sudo lspci -s {bus_id} -vv | grep -i lnksta"
+    command_lspci = subprocess.run(cmd,capture_output=True,text=True,shell=True)
+        
+    if not link_is_ok(command_lspci.stdout):
+        print (f"{bus_id} Fail")
+    else:
+        print(f"{bus_id} Pass")
+
 def main():
     print("PCIe link check")
     
@@ -19,17 +47,14 @@ def main():
     args = parse.parse_args()
     print(f"Checking: {args.component.lower()}")
     command = subprocess.run(["lspci"], capture_output=True, text=True)
-    # print(command.stdout)
-    # print(command.stderr)
-
+   
     devices= command.stdout.splitlines()
-    # print(devices)
-    # print(len(devices))
-
-    
+   
     bus_ID = find_bus_ids(args.component.lower(),devices)
-    print(bus_ID)
-    print(len(bus_ID))
+  
+    for id in bus_ID:
+        check_link(id)
+
     
 if __name__ == "__main__":
     main()
