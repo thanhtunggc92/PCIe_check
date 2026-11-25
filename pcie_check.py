@@ -1,5 +1,6 @@
 import argparse
 import subprocess
+import re
 
 def find_bus_ids(component, lines):
     bus_ID=[]
@@ -17,13 +18,22 @@ def link_is_ok(lnksta_line):
         
         # command = subprocess.run(cmd, capture_output=True, text=True, shell=True)
         #result += command.stdout
-    
-    if "downgraded" in lnksta_line:
-        return False
-    elif "LnkSta" not in lnksta_line:
-        return False
-    else:
-        return True
+    pattern = re.compile(r"^\s*LnkSta:")
+    for line in lnksta_line:
+        
+        if pattern.match(line):
+
+            if "downgraded" in line:
+                return False
+           
+                
+            else:
+                return True
+    print("LnkSta line not found")
+    return False
+            
+        
+   
 
 def check_link(bus_id):
     """Run lspci -vv for this one bus ID, find its LnkSta line, and print
@@ -32,8 +42,8 @@ def check_link(bus_id):
     
     cmd=  f"sudo lspci -s {bus_id} -vv | grep -i lnksta"
     command_lspci = subprocess.run(cmd,capture_output=True,text=True,shell=True)
-        
-    if not link_is_ok(command_lspci.stdout):
+    
+    if not link_is_ok(command_lspci.stdout.splitlines()):
         print (f"{bus_id} Fail")
     else:
         print(f"{bus_id} Pass")

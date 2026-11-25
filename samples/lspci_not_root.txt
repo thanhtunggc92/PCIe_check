@@ -1,0 +1,15 @@
+02:00.0 Ethernet controller: Intel Corporation Ethernet Controller (2) I225-IT (rev 03)
+	DeviceName: Intel Ethernet i225IT #1
+	Subsystem: Super Micro Computer Inc Ethernet Controller (2) I225-IT
+	Control: I/O- Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+
+	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+	Latency: 0, Cache Line Size: 64 bytes
+	Interrupt: pin A routed to IRQ 18
+	IOMMU group: 14
+	Region 0: Memory at b0c00000 (32-bit, non-prefetchable) [size=1M]
+	Region 3: Memory at b0d00000 (32-bit, non-prefetchable) [size=16K]
+	Expansion ROM at b0b00000 [disabled] [size=1M]
+	Capabilities: <access denied>
+	Kernel driver in use: igc
+	Kernel modules: igc
+

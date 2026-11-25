@@ -50,16 +50,17 @@
 - [x] 5.4 first test: a test file feeds the sample's lines to `find_bus_ids` and checks the bus IDs; `pytest` is green
 - [x] 5.5 break a test on purpose, read pytest's failure report, fix it; commit and push section 5
 
-### 6. Reading link status  [ ] in progress
+### 6. Reading link status  [x] done
 **Deliverable:** each device prints PASS or FAIL, including width-only downgrades, with tests for the five sample cases.
 **Concepts:** lspci-output-format, substring-search, if-else, booleans, pcie-link-status
 - [x] 6.1 lspci output format: run `sudo lspci -vv -s <bus ID>` on one device, find its `LnkCap` and `LnkSta` lines, and save the output as a healthy sample in `samples/`
 - [x] 6.2 booleans: a function takes one `LnkSta` line and returns `True` when nothing on it says downgraded, `False` otherwise; tested on a healthy and a speed-downgraded line
 - [x] 6.3 if-else: for each bus ID, the script runs `lspci -vv -s <bus ID>`, finds the `LnkSta` line, and prints the bus ID with PASS or FAIL
-- [ ] 6.4 edge cases: a width-only downgrade prints FAIL, and a device with no `LnkSta` line (not root) never prints PASS
-- [ ] 6.5 tests for the five sample cases, all green; commit and push section 6
+- [x] 6.4 edge cases: a width-only downgrade prints FAIL, and a device with no `LnkSta` line (not root) never prints PASS
+- [x] 6.5 tests for the five sample cases, all green; commit and push section 6
 
 ### 7. Summary and safety rails  [ ] not started
+(Moved here from 6.5: the mixed case, 3 ok and 1 downgraded, needs the summary line first.)
 **Deliverable:** summary line like `1 of 4 FAILED: 3b:00.0`, plus loud errors for no match, not root, or lspci missing.
 **Concepts:** f-strings, exit-codes, exceptions, sys-exit, lspci-root-access
 
