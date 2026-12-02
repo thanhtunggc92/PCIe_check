@@ -59,10 +59,16 @@
 - [x] 6.4 edge cases: a width-only downgrade prints FAIL, and a device with no `LnkSta` line (not root) never prints PASS
 - [x] 6.5 tests for the five sample cases, all green; commit and push section 6
 
-### 7. Summary and safety rails  [ ] not started
+### 7. Summary and safety rails  [x] done (commit and push pending)
 (Moved here from 6.5: the mixed case, 3 ok and 1 downgraded, needs the summary line first.)
 **Deliverable:** summary line like `1 of 4 FAILED: 3b:00.0`, plus loud errors for no match, not root, or lspci missing.
 **Concepts:** f-strings, exit-codes, exceptions, sys-exit, lspci-root-access
+- [x] 7.1 return instead of print: `check_link` returns True/False for each device, and `main()` prints the PASS/FAIL line and keeps a list of the failed bus IDs
+- [x] 7.2 summary line with f-strings: after the loop, print `1 of 4 FAILED: 3b:00.0` (or `All 4 PASSED`)
+- [x] 7.3 exit codes: the script exits 1 when anything failed, 0 when all passed; see it with `echo $?`
+- [x] 7.4 no match: no bus IDs found prints a loud message to stderr and exits with a non-zero code (`sys.exit`)
+- [x] 7.5 not root: detect that the script is not running as root and stop with a clear message
+- [x] 7.6 lspci missing: catch the error when `lspci` is not installed (exceptions); commit and push section 7
 
 ### 8. Going live  [ ] not started
 **Deliverable:** the script runs on a real test server and matches the result of the manual method.

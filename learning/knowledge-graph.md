@@ -7,15 +7,15 @@
 - status: practicing
 - depends-on: none
 - introduced: 2026-10-16
-- last-reviewed: 2026-11-02
-- evidence: 2026-11-02 review (show only LnkSta for 00:1c.0): answered `lspci -s 00:1c -vv | grep -i lnksta` — correct; told that leaving off `.0` matches every function of the device. Lesson 6.1: used `sudo chown user:group` (dictated) to take back a file made in a root shell. Uses `lspci`, `grep`, pipes and `dmesg` daily at work. 2026-10-26 review: correctly said `grep nvme` without `-i` finds nothing because NVMe is uppercase. Used `mv`, `cd`, `cd ..` correctly.
+- last-reviewed: 2026-11-30
+- evidence: 2026-11-30 review (which user am I?): described the `root` shown in the prompt instead of a command; told `whoami` and `id -u` (0 = root). 2026-11-02 review (show only LnkSta for 00:1c.0): answered `lspci -s 00:1c -vv | grep -i lnksta` — correct; told that leaving off `.0` matches every function of the device. Lesson 6.1: used `sudo chown user:group` (dictated) to take back a file made in a root shell. Uses `lspci`, `grep`, pipes and `dmesg` daily at work. 2026-10-26 review: correctly said `grep nvme` without `-i` finds nothing because NVMe is uppercase. Used `mv`, `cd`, `cd ..` correctly.
 
 ## pcie-link-status
 - status: practicing
 - depends-on: terminal-commands
 - introduced: 2026-10-16
-- last-reviewed: 2026-11-02
-- evidence: explained on their own that `(ok)` next to Speed = pass, otherwise downgraded. Width downgrade not yet discussed by them. 2026-11-02 (lesson 6.1): compared LnkCap and LnkSta on 00:1c.0 and reported they match (5GT/s, x1). Predicted correctly that 02:00.0's LnkSta would show `(ok)` on both Speed and Width.
+- last-reviewed: 2026-11-25
+- evidence: 2026-11-25 review (Speed 8GT/s (ok), Width x1 (downgraded)): said the script prints Fail because of the width downgrade — correct. Explained on their own that `(ok)` next to Speed = pass, otherwise downgraded. 2026-11-02 (lesson 6.1): compared LnkCap and LnkSta on 00:1c.0 and reported they match (5GT/s, x1). Predicted correctly that 02:00.0's LnkSta would show `(ok)` on both Speed and Width.
 
 ## language-choice-python
 - status: introduced
@@ -70,8 +70,8 @@
 - status: practicing
 - depends-on: terminal-commands
 - introduced: 2026-10-30
-- last-reviewed: 2026-10-30
-- evidence: lesson 5.3: said it was new. Drill 1 (scratch/output-redirection.txt): wrote `ls learning/scratch/ > learning/scratch/output-redirection.txt` + `cat` themselves (ran before predicting); saw the file listed in its own output, told that the shell creates the file before the command runs. Drill 2: predicted correctly that `whoami` into the same file would overwrite the list, leaving only the username. Project: first wrote `lspci > samples/` and got "Is a directory", then fixed it to `samples/lspci_laptop.txt` without help.
+- last-reviewed: 2026-11-25
+- evidence: 2026-11-25 review (`ls > out.txt` when out.txt already has 10 lines): said the names get saved to the file; missed that the old lines are overwritten; told `>` replaces, `>>` appends. lesson 5.3: said it was new. Drill 1 (scratch/output-redirection.txt): wrote `ls learning/scratch/ > learning/scratch/output-redirection.txt` + `cat` themselves (ran before predicting); saw the file listed in its own output, told that the shell creates the file before the command runs. Drill 2: predicted correctly that `whoami` into the same file would overwrite the list, leaving only the username. Project: first wrote `lspci > samples/` and got "Is a directory", then fixed it to `samples/lspci_laptop.txt` without help.
 
 ## github-repo
 - status: practicing
@@ -98,8 +98,8 @@
 - status: practicing
 - depends-on: lspci-output-format
 - introduced: 2026-10-26
-- last-reviewed: 2026-11-24
-- evidence: 2026-11-24 (lesson 6.5): saved the non-root output as a sample and tested that `link_is_ok` gives False on it. 2026-11-24 review (lesson 6.4): said without root grep shows nothing because there is no LnkSta output — correct. Predicted the six-line non-root output only partly (said "link not found"; missed the `<id> Fail` line each device also prints). told that non-root `lspci -vv` shows `<access denied>` and no LnkSta. Needs a real saved sample. 2026-11-02 (lesson 6.1): asked what "without root" means (told: root = admin account, `sudo` runs one command as root). Ran `lspci -s 2:00.0 -vv` without sudo (called it "the output with root") and noted on their own that there is no LnkCap or LnkSta; tutor pointed to `Capabilities: <access denied>` replacing every capability section. Not saved to a file yet. Worked in a root shell; a file made there was owned by root.
+- last-reviewed: 2026-11-30
+- evidence: 2026-11-30 (lesson 7.5): wrote the not-root stop in `main()` themselves; said correctly that the inner `sudo` in `check_link` is no longer needed because the script already runs as root (did not name a downside). 2026-11-24 (lesson 6.5): saved the non-root output as a sample and tested that `link_is_ok` gives False on it. 2026-11-24 review (lesson 6.4): said without root grep shows nothing because there is no LnkSta output — correct. Predicted the six-line non-root output only partly (said "link not found"; missed the `<id> Fail` line each device also prints). told that non-root `lspci -vv` shows `<access denied>` and no LnkSta. Needs a real saved sample. 2026-11-02 (lesson 6.1): asked what "without root" means (told: root = admin account, `sudo` runs one command as root). Ran `lspci -s 2:00.0 -vv` without sudo (called it "the output with root") and noted on their own that there is no LnkCap or LnkSta; tutor pointed to `Capabilities: <access denied>` replacing every capability section. Not saved to a file yet. Worked in a root shell; a file made there was owned by root.
 
 ## running-a-python-script
 - status: practicing
@@ -182,15 +182,15 @@
 - status: practicing
 - depends-on: git-status
 - introduced: 2026-10-27
-- last-reviewed: 2026-10-30
-- evidence: 2026-10-30 (lesson 5.1): ran `git status` before predicting, saw `.venv/` untracked; added `.venv` to `.gitignore` themselves (asked only "in the same style") and reported `.venv` gone from untracked. Earlier: tutor dictated `.gitignore` with `__pycache__/`; learner created it and saw both `__pycache__/` folders drop out of `git status`.
+- last-reviewed: 2026-12-01
+- evidence: 2026-12-01 review (teammate clones, no `.venv`): said they must install the packages they need on their computer; right on the fix, did not say why the folder is missing (ignored by Git, machine-specific, rebuildable); told. 2026-10-30 (lesson 5.1): ran `git status` before predicting, saw `.venv/` untracked; added `.venv` to `.gitignore` themselves (asked only "in the same style") and reported `.venv` gone from untracked. Earlier: tutor dictated `.gitignore` with `__pycache__/`; learner created it and saw both `__pycache__/` folders drop out of `git status`.
 
 ## stdout-stderr
-- status: introduced
+- status: practicing
 - depends-on: subprocess
 - introduced: 2026-10-27
-- last-reviewed: 2026-10-27
-- evidence: lesson 3.1: tutor explained the two output streams; learner printed `.stderr` and read lspci's usage text from it.
+- last-reviewed: 2026-11-30
+- evidence: 2026-11-30 (lesson 7.5): first printed the not-root message to stdout; moved it to `file=sys.stderr` themselves when shown that `2>/dev/null` did not hide it. 2026-11-25 (lesson 7.4): said they remembered the idea. Drill 1 (scratch/stdout-stderr.py): wrote `import sys`, a normal print and a print with `file=sys.stderr` themselves (after the tutor showed the syntax on other material). Predicted everything would land in the file after `> fan-out.txt` (wrong; the warning stayed on screen); "just guessing" on why, told `>` takes only stdout. Project: wrote the no-match block in `main()` themselves: message with `file=sys.stderr`, then `sys.exit(...)`. Confirmed the message disappears with `2>/dev/null`. Lesson 3.1: tutor explained the two output streams; learner printed `.stderr` and read lspci's usage text from it.
 
 ## lists
 - status: understood
@@ -224,15 +224,15 @@
 - status: understood
 - depends-on: lists, for-loops
 - introduced: 2026-10-29
-- last-reviewed: 2026-10-29
-- evidence: self-reported prior knowledge ("I knew them before"). Drill (scratch/building-lists.py): empty list + `.append()` in a loop over 3 fan names, first used `.title()` and left out the count; fixed both to `.upper()` + `len()`, predicted "all in capitals and 3" correctly. Lesson 4.2: wrote `bus_ID=[]` above the loop, `bus_ID.append(split_device[0])` inside the `if`, and both prints after the loop themselves; predicted correctly that `bridge` gives a list of 5 IDs and `5`. Forward check (empty list moved inside the loop): said it resets every pass so the list ends empty. Right mechanism, but missed that the last pass can leave one item.
+- last-reviewed: 2026-11-25
+- evidence: 2026-11-25 review (fail_id_list when all four pass): said it holds 4 fail bus IDs, which is the opposite case; told it stays `[]` and `len` gives 0 because `.append` only runs on a failure. Self-reported prior knowledge ("I knew them before"). Drill (scratch/building-lists.py): empty list + `.append()` in a loop over 3 fan names, first used `.title()` and left out the count; fixed both to `.upper()` + `len()`, predicted "all in capitals and 3" correctly. Lesson 4.2: wrote `bus_ID=[]` above the loop, `bus_ID.append(split_device[0])` inside the `if`, and both prints after the loop themselves; predicted correctly that `bridge` gives a list of 5 IDs and `5`. Forward check (empty list moved inside the loop): said it resets every pass so the list ends empty. Right mechanism, but missed that the last pass can leave one item.
 
 ## return-values
 - status: practicing
 - depends-on: functions
 - introduced: 2026-10-29
-- last-reviewed: 2026-11-24
-- evidence: 2026-11-24 (lesson 6.5): said `[] == False` fails because `find_bus_ids` returns a value, not a boolean. 2026-11-23 (lesson 6.2): downgraded from understood. Twice expected a function that ends without `return` to give `True` (predicted the if-only `link_is_ok` returns True for a healthy line; later said deleting `return True` changes nothing). Both times shown it returns `None`. Earlier: self-reported prior knowledge ("I used the return in a function before"). Asked for a clearer drill spec. Drill (scratch/return-values.py): `link_width(current, max)` returns the percentage, caller stores and prints it; predicted `50.0 %` exactly. Lesson 4.3: wrote the body of `find_bus_ids(component, lines)` (moved the loop, switched to `lines`, `return bus_ID`) and the call `bus_ID = find_bus_ids(args.component.lower(), devices)` themselves; typed under the second TODO marker and deleted the two prints, fixed both when pointed out. Predicted the unchanged `bridge` output (5 IDs, 5) correctly. Forward check (delete `return`): said everything shows None. Half right: `bus_ID` is None and prints None, but `len(None)` crashes with TypeError (shown). Note: the function only lowercases the line side; it relies on the caller lowercasing `component`.
+- last-reviewed: 2026-11-30
+- evidence: 2026-11-30 (lesson 7.5): wrote `root_check()` themselves; first version had no `return` for the not-root case (None), added the else branch after being pointed to it. 2026-11-24 (lesson 7.1): changed `check_link` to hand back the result themselves (first an if/else returning True/False, then shortened to `return link_is_ok(...)` on their own); said correctly that `check_link(id)` on its own line only returns true/false, so nothing prints. `main()` uses `if check_link(id):` to print Pass/Failed. 2026-11-24 (lesson 6.5): said `[] == False` fails because `find_bus_ids` returns a value, not a boolean. 2026-11-23 (lesson 6.2): downgraded from understood. Twice expected a function that ends without `return` to give `True` (predicted the if-only `link_is_ok` returns True for a healthy line; later said deleting `return True` changes nothing). Both times shown it returns `None`. Earlier: self-reported prior knowledge ("I used the return in a function before"). Asked for a clearer drill spec. Drill (scratch/return-values.py): `link_width(current, max)` returns the percentage, caller stores and prints it; predicted `50.0 %` exactly. Lesson 4.3: wrote the body of `find_bus_ids(component, lines)` (moved the loop, switched to `lines`, `return bus_ID`) and the call `bus_ID = find_bus_ids(args.component.lower(), devices)` themselves; typed under the second TODO marker and deleted the two prints, fixed both when pointed out. Predicted the unchanged `bridge` output (5 IDs, 5) correctly. Forward check (delete `return`): said everything shows None. Half right: `bus_ID` is None and prints None, but `len(None)` crashes with TypeError (shown). Note: the function only lowercases the line side; it relies on the caller lowercasing `component`.
 
 ## virtual-environment
 - status: practicing
@@ -301,29 +301,29 @@
 - status: practicing
 - depends-on: strings
 - introduced: 2026-10-26
-- last-reviewed: 2026-11-02
-- evidence: 2026-11-02 review (drop the `f` from the Checking line): said the value inside the curly brackets would not print. Right idea; told the braces and the code inside them print as plain text. Earlier: wrote `print(f"Checking: {...}")` unprompted in lesson 2.1, ahead of section 7; worked first time.
+- last-reviewed: 2026-11-25
+- evidence: 2026-11-25 (lesson 7.2): wrote the summary prints with f-strings themselves (counters `pass_id`/`fail_id`, `{fail_id}/{len(bus_ID)}`). Predicted a list in an f-string prints `[3b:00.0]`; it prints `['3b:00.0']` with quotes, shown. 2026-11-24 review (`print(f"{bus_id.upper()} Fail")` for 3b:00.0): said it prints the value of `bus_id.upper()`; right idea, did not give the output; told `3B:00.0 Fail`. 2026-11-02 review (drop the `f` from the Checking line): said the value inside the curly brackets would not print. Right idea; told the braces and the code inside them print as plain text. Earlier: wrote `print(f"Checking: {...}")` unprompted in lesson 2.1, ahead of section 7; worked first time.
 
 ## exit-codes
-- status: seed
+- status: practicing
 - depends-on: running-a-python-script
-- introduced: —
-- last-reviewed: —
-- evidence: 2026-10-27: tutor glossed it when argparse's missing-argument error exited with code 2. Not taught; comes due in section 7.
+- introduced: 2026-11-25
+- last-reviewed: 2026-11-25
+- evidence: 2026-11-25 (lesson 7.4): first used `len(bus_ID)+1` (always 1, the same as one failed device), then `+2` (clashes with two failures). Said the paths cannot clash because the script stops there (right for the script, but the rig only sees the number); chose `-1` and predicted `echo $?` prints 255 correctly (exit status is one byte, wraps modulo 256). 2026-11-25 (lesson 7.3): said it was new. Drill 1 (scratch/exit-codes.py): wrote the loop, `print` and `sys.exit(3)` themselves; predicted `3` after the run (held; saw 0 first because that `echo $?` ran before the script). Drill 2 (scratch/exit-codes-2.py): counted fans under 1500, printed the count and exited with it; predicted 2, got 2. Project: chose to exit with `fail_count` rather than the 1 asked for; predicted 3 for 3 failures (right) and said a zero-or-not rig "should pass" (unclear; told non-zero means failed to such a rig). Ran `python3 pcie_check.py bridge` then `echo $?` and reported 4. Predicted 3 before running (got 4). 2026-10-27: tutor glossed it when argparse's missing-argument error exited with code 2.
 
 ## exceptions
-- status: seed
+- status: practicing
 - depends-on: functions
-- introduced: —
-- last-reviewed: —
-- evidence: —
+- introduced: 2026-12-01
+- last-reviewed: 2026-12-02
+- evidence: 2026-12-02 (lesson 7.6): said it was brand new. Drill 1 (scratch/exceptions.py): first used `.isdigit()` instead of try/except and predicted `-15` would not convert (wrong; `int("-15")` works and `.isdigit()` is False for it); then wrote `try: int(i)` / `except ValueError` themselves, predicted all three outputs correctly. Drill 2 (scratch/exceptions-2.py): wrote `with open` outside the `try` and `except FileExistsError`; predicted the message and `Done` (wrong, crashed); said on their own that the open line was outside the try; moved it in and fixed the name to `FileNotFoundError`, added `finally` themselves. Project: first asked to skip the task (lspci is built into Ubuntu); then wrapped `subprocess.run(["lspci"])` in `try` / `except FileNotFoundError` in `main()` themselves, printing to stderr; the `devices` variable was undefined after the except (shown `UnboundLocalError`); they added `sys.exit(-3)` and predicted 253 correctly. Typed under the TODO marker first, deleted it when asked.
 
 ## sys-exit
-- status: seed
+- status: practicing
 - depends-on: exit-codes
-- introduced: —
-- last-reviewed: —
-- evidence: —
+- introduced: 2026-11-25
+- last-reviewed: 2026-12-02
+- evidence: 2026-12-02 (lesson 7.6): added `sys.exit(-3)` in the lspci-missing `except` themselves after being shown the script otherwise crashes later; predicted 253. 2026-11-30 (lesson 7.5): added `sys.exit(-2)` in the not-root block themselves (shows as 254). Drill 2 first had no exit, so `echo $?` was 0; added `sys.exit(1)` after being told. 2026-11-25 (lesson 7.4): wrote `sys.exit(...)` in the no-match block themselves, ended on `sys.exit(-1)`. 2026-11-25 (lesson 7.3): typed `import sys` and `sys.exit(...)` in both drills and in `main()` themselves (`sys.exit(0)` when all pass, `sys.exit(fail_count)` otherwise). Used a variable as the code in drill 2.
 
 ## readme
 - status: seed
@@ -359,3 +359,17 @@
 - introduced: 2026-11-24
 - last-reviewed: 2026-11-24
 - evidence: 2026-11-24 (lesson 6.4): wrote `re.compile(r"\bLnkSta\b")` themselves (used `re` unprompted), then `^\s*LnkSta:`. Asked why `\bLnkSta\b` matches `LnkSta:` but not `LnkSta2:`, described only that a match gates the if/else; told what `\b` does. Not yet explained in own words.
+
+## str-join
+- status: practicing
+- depends-on: strings, lists
+- introduced: 2026-11-25
+- last-reviewed: 2026-11-25
+- evidence: 2026-11-25 (lesson 7.2): after being told to look up `str.join`, wrote `",".join(fail_id_list)` themselves and printed it in an f-string. Forward check (two failures): said a comma sits between `3b:00.0` and `3c:00.0` (right; no space). Asked for the lookup rather than a hint ladder.
+
+## os-module
+- status: practicing
+- depends-on: standard-library, python-sys-module
+- introduced: 2026-11-30
+- last-reviewed: 2026-11-30
+- evidence: 2026-11-30 (lesson 7.5): said they were not sure about it. Drill 1 (scratch/root-check.py): wrote `import os`, `os.getuid()` and the if/else themselves (used `getuid`, not `geteuid`; same under sudo); predicted `Disk tools need root` correctly. Drill 2 (scratch/root-check-2.py): stderr message with no exit; predicted exit 0 correctly; added `sys.exit(1)`. Project: wrote `import os` and `root_check()` with `os.getuid()` themselves.
